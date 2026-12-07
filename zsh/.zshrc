@@ -1,0 +1,14 @@
+export ZSH="$HOME/shared/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+
+plugins=(git sudo zsh-autosuggestions zsh-syntax-highlighting)
+
+source $ZSH/oh-my-zsh.sh
+
+if grep -qi "cachyos" /etc/os-release; then
+	alias sysinfo="echo CachyOS Gaming Env"
+else
+	alias sysinfo="echo Arch Dev Env"
+fi
+
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local 

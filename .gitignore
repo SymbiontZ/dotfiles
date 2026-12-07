@@ -1,0 +1,7 @@
+.DS_Store
+*.bak
+*.swp
+.zsh_hystory
+zsh/.zshrc.local
+git/.gitconfig.local
+

@@ -1,0 +1,6 @@
+[init]
+	defaultBranch = main
+[core]
+	editor = nano
+[include]
+	path = ~/.gitconfig.local
