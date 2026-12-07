@@ -11,4 +11,5 @@ else
 	alias sysinfo="echo Arch Dev Env"
 fi
 
-[ -f ~/.zshrc.local ] && source ~/.zshrc.local 
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
+eval "$(mise activate zsh)"
