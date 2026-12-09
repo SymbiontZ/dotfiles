@@ -13,3 +13,5 @@ fi
 
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 eval "$(mise activate zsh)"
+eval "$(starship init zsh)"
+fastfetch
