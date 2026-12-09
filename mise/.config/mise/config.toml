@@ -1,4 +1,7 @@
 [tools]
 python = "3.12"
+ruff = "latest"
 rust = "stable"
+starship = "latest"
+ty = "latest"
 uv = "latest"
