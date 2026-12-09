@@ -11,6 +11,8 @@ else
 	alias sysinfo="echo Arch Dev Env"
 fi
 
+alias mise-regenerate="mise install && mise prune --yes"
+
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 eval "$(mise activate zsh)"
 eval "$(starship init zsh)"

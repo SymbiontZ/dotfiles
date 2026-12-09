@@ -4,4 +4,4 @@
 .zsh_hystory
 zsh/.zshrc.local
 git/.gitconfig.local
-
+mise/.config/mise/config.toml
