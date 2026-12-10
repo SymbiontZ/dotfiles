@@ -1,0 +1,23 @@
+[tools]
+# Languages
+python = "3.12"
+rust = "stable"
+go = "1.27"
+
+# Packages
+uv = "latest"
+node = "lts"
+
+# LSP
+ruff = "latest"
+ty = "latest"
+
+# Containers
+terraform = "1.9"
+kind = "latest"
+kubectl = "latest"
+
+# Others
+starship = "latest"
+"npm:torlnk" = "latest"
+"npm:repomix" = "latest"
