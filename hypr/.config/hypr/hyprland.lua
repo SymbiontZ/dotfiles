@@ -10,17 +10,7 @@
 -- require("myColors")
 
 
-------------------
----- MONITORS ----
-------------------
 
--- See https://wiki.hypr.land/configuring/core/monitors/
-hl.monitor({
-    output   = "eDP-1",
-    mode     = "preferred",
-    position = "auto",
-    scale    = "1.25",
-})
 
 
 ---------------------
@@ -29,7 +19,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "thunar"
+local fileManager = "luciole"
 local menu        = "walker"
 
 
@@ -295,7 +285,7 @@ end
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + CTRL + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -368,3 +358,6 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+require("modules.env")
+require("modules.hexvoice")
+require("modules.monitor")

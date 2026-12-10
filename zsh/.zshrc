@@ -1,5 +1,5 @@
 export ZSH="$HOME/shared/.oh-my-zsh"
-ZSH_THEME="robbyrussell"
+export PATH="$HOME/.local/bin:$PATH"
 
 plugins=(git sudo zsh-autosuggestions zsh-syntax-highlighting)
 

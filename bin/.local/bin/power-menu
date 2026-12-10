@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+choice=$(printf "Shutdown\nReboot\nSuspend\nLock\nLogout" | walker --dmenu -p "Power")
+
+case "$choice" in
+  Shutdown) systemctl poweroff ;;
+  Reboot)   systemctl reboot ;;
+  Suspend)  systemctl suspend ;;
+  Lock)     hyprlock ;;
+  Logout)   hyprctl dispatch exit ;;
+esac

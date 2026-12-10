@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Termina la grabación y devuelve la transcripción (espera hasta 60 s)
+raw=$(hex dictation stop --print) || exit 0   # sin voz: sale en silencio
+
+# Normaliza: minúsculas, sin acentos ni puntuación
+text=$(printf '%s' "$raw" | tr '[:upper:]' '[:lower:]' \
+  | iconv -f utf-8 -t ascii//TRANSLIT 2>/dev/null \
+  | sed 's/[[:punct:]]//g; s/  */ /g; s/^ //; s/ $//')
+
+notify-send "Comando" "$text"
+
+case "$text" in
+  *"abre firefox"*|*"abrir firefox"*)       hyprctl dispatch 'hl.dsp.exec_cmd("firefox")' ;;
+  *"miku abre discord"*)                  hyprctl dispatch 'hl.dsp.exec_cmd("discord")' ;;
+  *"miku larpea"*)                          hyprctl dispatch 'hl.dsp.exec_cmd("kitty")' ;;
+  *"miku monitorea"*)                       hyprctl dispatch 'hl.dsp.exec_cmd("kitty btop")' ;;
+  *"abre terminal"*)                        hyprctl dispatch 'hl.dsp.exec_cmd("kitty")' ;;   # tu terminal
+  *"cierra ventana"*|*"cerrar ventana"*) hyprctl dispatch 'hl.dsp.window.close()' ;;
+  *"espacio uno"*|*"escritorio uno"*) hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })' ;;
+  *"espacio dos"*|*"escritorio dos"*) hyprctl dispatch 'hl.dsp.focus({ workspace = 2 })' ;;
+  *"sube volumen"*|*"volumen arriba"*) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ ;;
+  *"baja volumen"*|*"volumen abajo"*)  wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+  *"silencio"*)                        wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+  *"jarvis clipea esto"*)                         hyprctl dispatch 'hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy")' ;;
+  *"bloquea"*|*"bloquear"*)            hyprctl dispatch 'hl.dsp.exec_cmd("hyprlock")' ;;
+  *) notify-send "Hex" "No te he entendido: $text" ;;
+  *"cierra todo"*|*"cerrar todo"*|*"cierra todas las ventanas"*)
+    hyprctl clients -j | jq -r '.[].address' | while read -r addr; do
+      hyprctl dispatch "hl.dsp.window.close({ window = \"address:$addr\" })"
+    done ;;
+esac
